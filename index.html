@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Special Someone ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .initial-message {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .initial-message h1 {
+            font-size: 2.5em;
+            color: #c0392b;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+        }
+
+        .initial-message p {
+            font-size: 1.3em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        .reveal-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+
+        .reveal-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.6);
+        }
+
+        .love-message {
+            display: none;
+            animation: zoomIn 1s ease-out;
+        }
+
+        .love-message h1 {
+            font-size: 5em;
+            color: #fff;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+            font-family: 'Brush Script MT', cursive;
+            animation: pulse 2s infinite;
+        }
+
+        .heart, .rose {
+            position: absolute;
+            animation: fall linear infinite;
+            opacity: 0;
+        }
+
+        .heart {
+            font-size: 30px;
+        }
+
+        .rose {
+            font-size: 35px;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 1;
+                transform: rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                opacity: 0.5;
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .initial-message h1 {
+                font-size: 1.8em;
+            }
+            .love-message h1 {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="initial-message" id="initialMessage">
+            <h1>Hi! 👋</h1>
+            <p>This is for you,<br><strong>My Pasandida Ladki</strong> 💕</p>
+            <button class="reveal-btn" onclick="revealLove()">Click Me! 💖</button>
+        </div>
+        
+        <div class="love-message" id="loveMessage">
+            <h1>I Love You Baby! 💕</h1>
+        </div>
+    </div>
+
+    <script>
+        function revealLove() {
+            document.getElementById('initialMessage').style.display = 'none';
+            document.getElementById('loveMessage').style.display = 'block';
+            
+            // Create falling hearts and roses
+            setInterval(createHeart, 300);
+            setInterval(createRose, 400);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        function createRose() {
+            const rose = document.createElement('div');
+            rose.className = 'rose';
+            rose.innerHTML = '🌹';
+            rose.style.left = Math.random() * 100 + 'vw';
+            rose.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            rose.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(rose);
+            
+            setTimeout(() => {
+                rose.remove();
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
